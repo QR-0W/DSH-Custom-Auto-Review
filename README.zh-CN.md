@@ -3,14 +3,14 @@
 <p align="center">
   <a href="https://github.com/QR-0W/DSH-Custom-Auto-Review"><img alt="GitHub 仓库" src="https://img.shields.io/badge/GitHub-QR--0W%2FDSH--Custom--Auto--Review-181717?logo=github&style=flat-square"></a>
   <a href="https://github.com/QR-0W/DSH-Custom-Auto-Review/releases"><img alt="发布归档" src="https://img.shields.io/badge/releases-固定版本归档-2F81F7?style=flat-square"></a>
-  <img alt="包版本 0.3.0" src="https://img.shields.io/badge/package-0.3.0-347D39?style=flat-square">
+  <img alt="包版本 0.3.2" src="https://img.shields.io/badge/package-0.3.2-347D39?style=flat-square">
   <img alt="MIT 许可证" src="https://img.shields.io/badge/license-MIT-6F42C1?style=flat-square">
 </p>
 <p align="center"><a href="README.md">English</a> · <a href="docs/MAINTENANCE.md">维护政策</a></p>
 
 DSH-Custom-Auto-Review 为 DSH 工具调用增加可配置的审查门禁。审查路由与主模型路由分别设置，但审查请求仍包含会话和工具调用信息。独立配置不等于上下文隔离，也不构成隐私边界。
 
-包名：`@local/dsh-custom-auto-review@0.3.0`。请从本仓库的 GitHub Releases 下载按版本固定的 `.tgz`。该包不作为 npm registry 包发布。
+包名：`@local/dsh-custom-auto-review@0.3.2`。请从本仓库的 GitHub Releases 下载按版本固定的 `.tgz`。该包不作为 npm registry 包发布。
 
 ## 功能
 
@@ -25,11 +25,11 @@ DSH-Custom-Auto-Review 为 DSH 工具调用增加可配置的审查门禁。审�
 
 | DSH 版本 | 支持状态 |
 | --- | --- |
-| `0.2.1-rc.1` | 属于已测试的兼容范围 |
-| `0.2.1-rc.2` | 属于已测试的兼容范围；本轮维护以此版本为主要验收目标 |
+| `0.2.2-rc.4` | 属于已测试的兼容范围 |
+| `0.2.2-rc.5` | 属于已测试的兼容范围；本轮维护以此版本为主要验收目标 |
 | 其他版本 | 未验证，不作兼容声明 |
 
-包要求 Node.js `>=24`。自动化测试套件在 `0.2.1-rc.1` 和 `0.2.1-rc.2` 上均通过 134 项测试。测试结果不能证明 GUI 交互或实时模型服务验收通过，这两项仍需用户确认。
+包要求 Node.js `>=24`。自动化测试套件在 `0.2.2-rc.4` 和 `0.2.2-rc.5` 上均通过 134 项测试。测试结果不能证明 GUI 交互或实时模型服务验收通过，这两项仍需用户确认。
 
 ## 安装或回滚
 

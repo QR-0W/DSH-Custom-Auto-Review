@@ -16,8 +16,8 @@ if (hash(retained) !== '14b0fec944f734a888468b75ee9d7ae121383f018ce5bf76c4506393
 // The fork's source baseline and the audited host runtime are distinct references.
 // See NOTICE for the reviewed differences and the behavior deliberately retained here.
 const reviewed = new Map([
-  ['0.2.2-rc.1', 'c516e8803facb9c8484f10c81037859826f1b1d0fef098d933ea23b38fd780b3'],
   ['0.2.2-rc.4', 'c516e8803facb9c8484f10c81037859826f1b1d0fef098d933ea23b38fd780b3'],
+  ['0.2.2-rc.5', 'c516e8803facb9c8484f10c81037859826f1b1d0fef098d933ea23b38fd780b3'],
 ]);
 const expected = reviewed.get(version);
 if (!expected) throw new Error(`No reviewed upstream Auto Review reference for DSH ${version}.`);

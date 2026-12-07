@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtemp, readFile, mkdir, symlink, rm, realpath } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,10 +26,11 @@ test('Stopped Host compositions migrate from retained two-package backup to one 
     execFileSync('tar', ['-xzf', archive, '-C', into]);
     const root = join(into, 'package');
     const metadata = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
+    const hostRequire = createRequire(join(process.env.DSH_TEST_RUNTIME_DIR, 'package.json'));
     for (const name of Object.keys(metadata.peerDependencies)) {
       const destination = join(root, 'node_modules', name);
       await mkdir(dirname(destination), { recursive: true });
-      await symlink(await realpath(join(process.env.DSH_TEST_RUNTIME_DIR, 'node_modules', name)), destination, 'dir');
+      await symlink(await realpath(dirname(hostRequire.resolve(`${name}/package.json`))), destination, 'dir');
     }
     return { root, metadata };
   }

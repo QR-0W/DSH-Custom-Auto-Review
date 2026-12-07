@@ -3,14 +3,14 @@
 <p align="center">
   <a href="https://github.com/QR-0W/DSH-Custom-Auto-Review"><img alt="GitHub repository" src="https://img.shields.io/badge/GitHub-QR--0W%2FDSH--Custom--Auto--Review-181717?logo=github&style=flat-square"></a>
   <a href="https://github.com/QR-0W/DSH-Custom-Auto-Review/releases"><img alt="Release assets" src="https://img.shields.io/badge/releases-fixed%20tag%20assets-2F81F7?style=flat-square"></a>
-  <img alt="Package version 0.3.0" src="https://img.shields.io/badge/package-0.3.0-347D39?style=flat-square">
+  <img alt="Package version 0.3.2" src="https://img.shields.io/badge/package-0.3.2-347D39?style=flat-square">
   <img alt="MIT license" src="https://img.shields.io/badge/license-MIT-6F42C1?style=flat-square">
 </p>
 <p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="docs/MAINTENANCE.md">Maintenance policy</a></p>
 
 DSH-Custom-Auto-Review adds a configurable review gate for DSH tool calls. The reviewer route is selected independently from the main model route. The review request still contains session and tool-call information, so a separate route does not create an isolated context or a privacy boundary.
 
-Package: `@local/dsh-custom-auto-review@0.3.0`. Install a versioned `.tgz` from this repository's GitHub Releases. The package is not published as an npm registry package.
+Package: `@local/dsh-custom-auto-review@0.3.2`. Install a versioned `.tgz` from this repository's GitHub Releases. The package is not published as an npm registry package.
 
 ## What it does
 
@@ -25,11 +25,11 @@ Model-based review is probabilistic. It is not a security guarantee and must not
 
 | DSH version | Support status |
 | --- | --- |
-| `0.2.1-rc.1` | In the tested compatibility scope |
-| `0.2.1-rc.2` | In the tested compatibility scope; primary target for this maintenance round |
+| `0.2.2-rc.4` | In the tested compatibility scope |
+| `0.2.2-rc.5` | In the tested compatibility scope; primary target for this maintenance round |
 | Other versions | Not verified; no compatibility claim |
 
-The package requires Node.js `>=24`. The automated suite passed 134 tests on each of `0.2.1-rc.1` and `0.2.1-rc.2`. These results do not establish GUI interaction or live-provider acceptance, which require user confirmation.
+The package requires Node.js `>=24`. The automated suite passed 134 tests on each of `0.2.2-rc.4` and `0.2.2-rc.5`. These results do not establish GUI interaction or live-provider acceptance, which require user confirmation.
 
 ## Install or roll back
 

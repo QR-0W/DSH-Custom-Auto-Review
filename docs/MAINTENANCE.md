@@ -15,7 +15,7 @@ The package provides settings for an independently selected reviewer model. It d
 
 ### Compatibility claims
 
-The declared DSH compatibility scope is limited to `0.2.1-rc.1` and `0.2.1-rc.2`. The current maintenance round focuses on `0.2.1-rc.2`. Other DSH versions are not verified and must not be listed as supported. The package requires Node.js `>=24`.
+The declared DSH compatibility scope is limited to `0.2.2-rc.4` and `0.2.2-rc.5`. The current maintenance round focuses on `0.2.2-rc.5`. Other DSH versions are not verified and must not be listed as supported. The package requires Node.js `>=24`.
 
 Add a DSH version to the public compatibility table only after that version's automated checks and required Host/Client acceptance pass. An identical tarball, type check, or unit test does not establish real GUI, profile, or model-provider acceptance. Record those results separately.
 
@@ -84,7 +84,7 @@ The project includes source from DeepSeek's `@deepseek-ai/dsh-experimental-auto-
 
 ### 兼容声明
 
-声明的 DSH 兼容范围仅限 `0.2.1-rc.1` 和 `0.2.1-rc.2`，本轮维护以 `0.2.1-rc.2` 为主要验收目标。其他 DSH 版本未验证，不得列为受支持版本。包要求 Node.js `>=24`。
+声明的 DSH 兼容范围仅限 `0.2.2-rc.4` 和 `0.2.2-rc.5`，本轮维护以 `0.2.2-rc.5` 为主要验收目标。其他 DSH 版本未验证，不得列为受支持版本。包要求 Node.js `>=24`。
 
 只有某个 DSH 版本通过对应的自动化检查和所需 Host/Client 验收后，才能加入公开兼容表。归档相同、类型检查通过或单元测试通过，都不能证明真实 GUI、profile 或模型服务验收通过。请分别记录这些结果。
 

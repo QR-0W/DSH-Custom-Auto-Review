@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdtemp, readFile, mkdir, symlink, rm, realpath } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -24,13 +25,13 @@ test('Packed root owns both Host entries and Client without a nested companion o
   const metadata = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
   assert.equal(metadata.name, '@local/dsh-custom-auto-review');
   assert.equal(GUI_PACKAGE, metadata.name);
-  assert.equal(metadata.version, '0.3.1');
-  const supportedPeerRange = '0.2.2-rc.1 || 0.2.2-rc.4';
+  assert.equal(metadata.version, '0.3.2');
+  const supportedPeerRange = '0.2.2-rc.4 || 0.2.2-rc.5';
   for (const [name, version] of Object.entries(metadata.peerDependencies).filter(([name]) => name.startsWith('@deepseek-ai/dsh-'))) {
     assert.equal(version, supportedPeerRange, `${name} peer support must be the exact tested release set`);
   }
   for (const [name, version] of Object.entries(metadata.devDependencies).filter(([name]) => name.startsWith('@deepseek-ai/dsh-'))) {
-    assert.equal(version, '0.2.2-rc.4', `${name} must use the unified rc.4 test runtime`);
+    assert.equal(version, '0.2.2-rc.5', `${name} must use the unified rc.5 test runtime`);
   }
   for (const file of ['locale/en.json', 'locale/zh.json', 'tools/gui/locale/en.json', 'tools/gui/locale/zh.json']) assert.ok(paths.has(file), `Missing localized metadata ${file}`);
   const icons = [...paths].filter(file => file.endsWith('.svg'));
@@ -51,8 +52,9 @@ test('Packed root owns both Host entries and Client without a nested companion o
   assert.equal(metadata.exports['./client'], './tools/gui/client.js');
   assert.equal(metadata.dsh.client.platform, 'web');
   // Supply ONLY declared peers from the exact shipped runtime, never the source tree's node_modules.
+  const hostRequire = createRequire(join(process.env.DSH_TEST_RUNTIME_DIR, 'package.json'));
   for (const name of Object.keys(metadata.peerDependencies)) {
-    const target = await realpath(join(process.env.DSH_TEST_RUNTIME_DIR, 'node_modules', name));
+    const target = await realpath(dirname(hostRequire.resolve(`${name}/package.json`)));
     const destination = join(root, 'node_modules', name);
     await mkdir(dirname(destination), { recursive: true });
     await symlink(target, destination, 'dir');

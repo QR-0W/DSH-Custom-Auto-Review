@@ -10,7 +10,7 @@ SHA-256: `14b0fec944f734a888468b75ee9d7ae121383f018ce5bf76c4506393a910787f`.
 
 The review policy and evidence rules come from that source. This project adds a separate review route, a request timeout, and safer plugin removal. The upstream source is a reference. The installed plugin does not import it.
 
-## Reviewed host reference: DSH 0.2.2-rc.1 and 0.2.2-rc.4
+## Reviewed host reference: DSH 0.2.2-rc.4 and 0.2.2-rc.5
 
 Both releases ship identical built-in Auto Review entry bytes (SHA-256: `c516e8803facb9c8484f10c81037859826f1b1d0fef098d933ea23b38fd780b3`). The CI check pins their digest separately from the original source above.
 

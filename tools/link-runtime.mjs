@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { readFile, mkdir, lstat, realpath, symlink } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -12,8 +13,9 @@ const supported = project.engines.dsh.split('||').map(value => value.trim());
 if (!supported.includes(runtime.version)) throw new Error(`Runtime links require one of: ${supported.join(', ')}.`);
 
 // Validate all packages before making links. Do not install a second runtime.
+const hostRequire = createRequire(join(runtimeDir, 'package.json'));
 const peers = await Promise.all(Object.entries({ ...project.peerDependencies, ...project.devDependencies }).map(async ([name, range]) => {
-  const target = join(runtimeDir, 'node_modules', name);
+  const target = dirname(hostRequire.resolve(`${name}/package.json`));
   const metadata = JSON.parse(await readFile(join(target, 'package.json'), 'utf8'));
   const testedVersion = name.startsWith('@deepseek-ai/dsh-') ? runtime.version : range.replace(/^[~^]/, '');
   if (metadata.version !== testedVersion) throw new Error(`The installed ${name} version is not the tested version ${testedVersion}.`);
